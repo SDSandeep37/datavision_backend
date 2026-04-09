@@ -1,0 +1,12 @@
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+
+# Uploads or generated files
+uploads/
+
+# Notes or temporary files
+Notes.txt
+
