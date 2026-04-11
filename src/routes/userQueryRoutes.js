@@ -1,8 +1,8 @@
 import express from "express";
-import upload from "../middlewares/uploadMiddleware.js";
-import { handleUserQuery } from "../contollers/userQueryController.js";
+import { handleUserQuery, test } from "../controllers/userQueryController.js";
 const router = express.Router();
 
 router.post("/", handleUserQuery);
+router.get("/", test);
 
 export default router;
