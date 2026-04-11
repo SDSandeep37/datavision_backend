@@ -6,32 +6,40 @@ export async function userQueryParser(query, columns) {
   const model = genAI.getGenerativeModel({
     model: "gemini-2.5-flash",
   });
-
   const prompt = `
-You are a data analysis assistant.
+  You are a data analysis assistant.
 
-The dataset has the following columns:
-${columns.join(", ")}
+  Dataset columns:
+  ${columns.join(", ")}
 
-Convert the user query into structured JSON.
+  Your task:
+  Convert the user query into structured JSON and suggest a chart and explanation.
 
-Rules:
-- Use ONLY the provided columns
-- Return ONLY valid JSON
-- No explanation
-- No markdown
+  Rules:
+  - Use ONLY the provided columns
+  - Return ONLY valid JSON
+  - No markdown
+  - Choose best chart type
 
-JSON format:
-{
-  "operation": "top | sum | avg | count | filter | groupby",
-  "column": "column name",
-  "metric": "metric column",
-  "limit": number,
-  "filters": []
-}
+  Chart rules:
+  - bar → comparison
+  - line → trends over time
+  - pie → distribution
+  - table → raw data
 
-User Query: ${query}
-`;
+  JSON format:
+  {
+    "operation": "top | sum | avg | count | filter | groupby",
+    "column": "column name",
+    "metric": "metric column",
+    "limit": number,
+    "filters": [],
+    "chart": "bar | line | pie | table",
+    "explanation": "Explain what the analysis will show"
+  }
+
+  User Query: ${query}
+  `;
 
   try {
     const result = await model.generateContent(prompt);
