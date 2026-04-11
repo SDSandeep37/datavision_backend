@@ -81,35 +81,3 @@ export async function analyzeData(filePath, operation) {
       .on("error", reject);
   });
 }
-
-// import fs from "fs";
-// import csv from "csv-parser";
-
-// export async function analyzeData(filePath, operation) {
-//   const rows = [];
-
-//   return new Promise((resolve, reject) => {
-//     fs.createReadStream(filePath)
-//       .pipe(csv())
-//       .on("data", (data) => rows.push(data))
-//       .on("end", () => {
-//         if (operation.operation === "top") {
-//           const sorted = rows.sort(
-//             (a, b) => b[operation.metric] - a[operation.metric],
-//           );
-
-//           resolve(sorted.slice(0, operation.limit));
-//         } else if (operation.operation === "sum") {
-//           const sum = rows.reduce(
-//             (acc, row) => acc + Number(row[operation.metric]),
-//             0,
-//           );
-
-//           resolve({ total: sum });
-//         } else {
-//           resolve(rows);
-//         }
-//       })
-//       .on("error", reject);
-//   });
-// }

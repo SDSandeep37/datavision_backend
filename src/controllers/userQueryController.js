@@ -45,39 +45,3 @@ export async function test(req, res) {
   console.log("router is working");
   return res.json("router is working");
 }
-// import { userQueryParser } from "../services/geminiAiService.js";
-// import { analyzeData } from "../utils/dataAnalyser.js";
-
-// export async function handleUserQuery(request, response) {
-//   try {
-//     const { fileId, query } = request.body;
-
-//     // Validate input
-//     if (!fileId || !query) {
-//       return response.status(400).json({
-//         success: false,
-//         message: "fileId and query are required",
-//       });
-//     }
-
-//     const filePath = `uploads/${fileId}`;
-
-//     // Call Gemini AI parser
-//     const parsedOperations = await userQueryParser(query);
-//     const result = await analyzeData(filePath, parsedOperations);
-
-//     return response.status(200).json({
-//       query,
-//       parsedOperations,
-//       result,
-//     });
-//   } catch (error) {
-//     console.error("Query Processing Error:", error);
-
-//     return response.status(500).json({
-//       success: false,
-//       message: "Failed to process user query",
-//       error: error.message,
-//     });
-//   }
-// }
