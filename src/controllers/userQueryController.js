@@ -37,7 +37,7 @@ export async function handleUserQuery(req, res) {
       columns,
       parsedOperations,
       result,
-      insight,
+      insight: insight.insights,
       // dashboard: dashboard.dashboard,
     });
   } catch (error) {
@@ -49,8 +49,4 @@ export async function handleUserQuery(req, res) {
       error: error.message,
     });
   }
-}
-export async function test(req, res) {
-  console.log("router is working");
-  return res.json("router is working");
 }
